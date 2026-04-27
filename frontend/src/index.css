@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
+
+:root {
+  /* Dark Cinematic Theme (Default) */
+  --bg-app: #030305;
+  --bg-panel: rgba(10, 10, 15, 0.65);
+  --bg-card: rgba(20, 20, 28, 0.6);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-glow: rgba(99, 102, 241, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #8b949e;
+  --accent-primary: #6366f1; /* Cinematic Indigo */
+  --accent-hover: #8b5cf6; /* Cinematic Violet */
+  --accent-secondary: #0ea5e9; /* Cinematic Cyan */
+  --accent-glow: 0 0 24px rgba(99, 102, 241, 0.35);
+  --shadow-panel: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
+  --shadow-card: 0 15px 35px -5px rgba(0, 0, 0, 0.5);
+  --danger: #f43f5e;
+  --success: #10b981;
+  --warning: #f59e0b;
+  
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+[data-theme="light"] {
+  --bg-app: #f4f5f7;
+  --bg-panel: rgba(255, 255, 255, 0.85);
+  --bg-card: rgba(255, 255, 255, 1);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --border-glow: rgba(79, 70, 229, 0.25);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent-primary: #4f46e5;
+  --accent-hover: #6d28d9;
+  --accent-secondary: #0284c7;
+  --accent-glow: 0 12px 28px rgba(79, 70, 229, 0.25);
+  --shadow-panel: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Cinematic Deep Lighting Background */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.7s ease, transform 1s ease;
+}
+
+body::before {
+  top: -20vh;
+  left: -10vw;
+  width: 70vw;
+  height: 70vh;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.12), transparent 60%);
+}
+
+body::after {
+  bottom: -20vh;
+  right: -10vw;
+  width: 60vw;
+  height: 60vh;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.12), transparent 60%);
+}
+
+[data-theme="light"] body::before, [data-theme="light"] body::after {
+  opacity: 0.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-body);
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

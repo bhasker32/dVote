@@ -69,3 +69,58 @@ The platform is designed to feel like a high-end, futuristic tech startup.
 *   **Cinematic Dark Mode**: By default, the application uses a "Deep Obsidian" theme. We placed massive, blurred radial gradients behind frosted glass (`backdrop-filter`) panels to create an intense, atmospheric lighting effect.
 *   **Global State Management**: The application uses React's `Context API`. This ensures that when a user connects their wallet or casts a vote, the entire website updates instantly without needing to reload or fetch duplicate data.
 *   **Elite Responsiveness**: The grid layouts are mathematically fluid (`repeat(auto-fit)`). On a large desktop monitor, the cards expand cleanly. On a mobile phone, the top navigation bar gracefully disappears and is replaced by an iOS-style fixed "Bottom Navigation Bar", giving it the feel of a native mobile app.
+
+## Repository guide
+
+Decentralized voting application with a React and Vite frontend and Solidity smart contracts built using Hardhat.
+
+### Get the source
+
+```sh
+git clone https://github.com/bhasker32/decentralized-voting-dapp.git
+cd decentralized-voting-dapp
+```
+
+### Contents
+
+- [blockchain](blockchain) directory
+- [frontend](frontend) directory
+
+### Setup and use
+
+**blockchain**
+
+Install Node.js and npm. From the repository root, install this component's dependencies.
+
+```sh
+cd blockchain
+npm ci
+```
+
+| Command | Configured action |
+| --- | --- |
+| `npm run test` | `echo "Error: no test specified" && exit 1` |
+
+The test script is a placeholder and exits with an error.
+
+No application start script is declared in this manifest. Follow the component README and inspect its entry files before launching it.
+
+**frontend**
+
+Install Node.js and npm. From the repository root, install this component's dependencies.
+
+```sh
+cd frontend
+npm ci
+```
+
+| Command | Configured action |
+| --- | --- |
+| `npm run dev` | `vite` |
+| `npm run build` | `vite build` |
+| `npm run lint` | `eslint .` |
+| `npm run preview` | `vite preview` |
+
+### Documentation scope
+
+This guide reflects the files and package scripts inspected on 29 November 2026. Application commands were not executed during this documentation update. Existing verification reports describe their own tested environments.
